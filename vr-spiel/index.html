@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nordhafen VR</title>
+<style>
+@font-face{font-family:Sora;src:url(assets/sora-var-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Inter;src:url(assets/inter-var-latin.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b1118;color:#f3f6f8;font:17px/1.5 Inter,system-ui,sans-serif}
+#spiel{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.bereit #spiel,.spiel #spiel{opacity:1}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,64px);background:linear-gradient(to top,rgba(7,12,18,.94) 0,rgba(7,12,18,.7) 45%,rgba(7,12,18,0) 85%)}
+.spiel main{display:none}
+h1{font:800 clamp(52px,11vw,148px)/.9 Sora,sans-serif;letter-spacing:-.045em}
+.unter{margin:18px 0 26px;max-width:34em;color:#d3dde5;font-size:clamp(17px,1.6vw,21px)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;visibility:hidden}
+.bereit .knoepfe{visibility:visible}
+button{font:700 20px Sora,sans-serif;padding:17px 30px;border:0;border-radius:14px;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+button:hover{background:rgba(255,255,255,.25)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#vr,.haupt{background:#ffc62e;color:#14181d}
+#vr:hover,.haupt:hover{background:#ffd763}
+#balken{height:5px;max-width:420px;background:rgba(255,255,255,.18);border-radius:3px;margin-bottom:12px;overflow:hidden}
+#balken i{display:block;height:100%;width:2%;background:#ffc62e;transition:width .3s}
+.bereit #balken{display:none}
+#info{margin:0 0 18px;color:#d3dde5;max-width:40em}
+.tasten{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 34px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);max-width:1100px;font-size:15.5px;color:#c4d0d9}
+.tasten h2{font:700 16px Sora,sans-serif;color:#fff;margin-bottom:3px}
+.fehler #balken i{background:#ff5a48}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="spiel"></canvas>
+<main>
+  <h1>Nordhafen</h1>
+  <p class="unter">Eine offene Stadt am Meer, gesehen durch deine Augen. Fahr, flieg, angle, sprüh, renn vor der Polizei weg. Alles im Sitzen.</p>
+  <div id="balken"><i></i></div>
+  <p id="info" role="status">Lädt …</p>
+  <div class="knoepfe"><button id="vr" hidden>VR starten</button><button id="pc">Am Bildschirm spielen</button></div>
+  <div class="tasten">
+    <div><h2>Zu Fuß</h2>Linker Stick gehen, rechter Stick drehen, A benutzen, Y Gegenstand wechseln, Grifftasten greifen und werfen.</div>
+    <div><h2>Im Auto</h2>Rechter Abzug Gas, linker Bremse, Lenkrad mit den Händen greifen, A Handbremse, X Hupe.</div>
+    <div><h2>Handy</h2>Mit B öffnen: Karte, Aufträge, Auto rufen, Tageszeit, Einstellungen.</div>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
