@@ -33,7 +33,7 @@ const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 export function tex(path, { srgb = true, repeat = true, raw = false } = {}) {
   const t = new THREE.Texture(); t.colorSpace = srgb && !raw ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso;
-  t.ready = track(new Promise((ok, no) => { const i = new Image(); i.onload = () => { t.image = i; t.needsUpdate = true; ok(t); }; i.onerror = () => no(new Error('Bild fehlt: ' + path)); i.src = base + path; }));
+  t.ready = track(new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { t.image = i; t.needsUpdate = true; ok(t); }; i.onerror = () => no(new Error('Bild fehlt: ' + path)); i.src = base + path; }));
   pending.push(t.ready); return t;
 }
 export const pending = [];
